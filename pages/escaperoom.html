@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gold Rush Escape Room</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+/* GENERAL BACKGROUND SETTINGS */
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    color: #f5e6c5;
+    text-align: center;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    transition: background-image 0.5s ease;
+}
+
+/* DARK OVERLAY FOR READABILITY */
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+
+    background: rgba(45, 29, 15, 0.92);
+
+    border: 5px solid #bd8b37;
+    border-radius: 12px;
+    box-shadow: 0 0 25px #000;
+}
+
+/* INTRODUCTION */
+
+body.scene-intro {
+    background-image: url("../images/backgroundimage.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* PUZZLE SELECTION */
+
+body.scene-choice {
+    background-image:
+    url("../images/backgroundimage.png");
+}
+
+/* PUZZLE 1: JIGSAW */
+
+body.scene-puzzle1 {
+    background-image:
+    url("../images/puzzle1a.png");
+}
+
+/* PUZZLE 2: TRIVIA */
+
+body.scene-puzzle2 {
+    background-image:
+    url("../images/puzzle2.png");
+}
+
+/* PUZZLE 3: FOOL'S GOLD */
+
+body.scene-puzzle3 {
+    background-image:
+    url("../images/puzzle3.png");
+}
+
+/* THE LOCKED SAFE */
+
+body.scene-safeScreen {
+    background-image:
+    url("../images/backgroundimage.png");
+}
+
+/* ESCAPE SCENE */
+
+body.scene-escapeScreen {
+    background-image:
+    url("../images/backgroundimage.png");
+}
+
+/* ENDINGS */
+
+
+/* GOOD ENDING - ESCAPING WITH ALL THE GOLD */
+
+body.ending-good {
+    background-image: url("../images/goodending.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* NEUTRAL ENDING - ESCAPING WITH SOME MONEY */
+
+body.ending-neutral {
+    background-image: url("../images/neutralending.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* BAD ENDING - GETTING CAUGHT */
+
+body.ending-bad {
+    background-image: url("../images/badending.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+h1 {
+    color: #e6b84e;
+    font-size: 38px;
+    text-transform: uppercase;
+}
+
+h2 {
+    color: #e6b84e;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+button {
+    background: #bd8b37;
+    color: #24190f;
+    border: 2px solid #f5d58a;
+    padding: 13px 22px;
+    margin: 8px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #f0ca69;
+    transform: scale(1.04);
+}
+
+button:disabled {
+    background: #77664b;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.hidden {
+    display: none;
+}
+
+.story {
+    background: #322214;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border: 1px solid #bd8b37;
+}
+
+.status {
+    color: #f0ca69;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.puzzle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+.puzzle-grid button {
+    height: 90px;
+    font-size: 23px;
+}
+
+.answers {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.answers button {
+    width: 85%;
+    max-width: 400px;
+}
+
+.gold-pile {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 25px auto;
+    max-width: 500px;
+}
+
+.gold-pile button {
+    min-height: 75px;
+    font-size: 14px;
+    padding: 8px;
+}
+
+.safe-input {
+    padding: 12px;
+    width: 180px;
+    font-size: 20px;
+    text-align: center;
+    margin: 10px;
+    border-radius: 5px;
+    border: 2px solid #bd8b37;
+}
+
+#feedback {
+    color: #f0ca69;
+    font-weight: bold;
+    min-height: 30px;
+}
+
+footer {
+    margin-top: 30px;
+    color: #bba77e;
+    font-size: 13px;
+}
+
+@media(max-width: 550px) {
+    .container {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .puzzle-grid button {
+        height: 70px;
+        font-size: 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>The Gold Rush</h1>
+<h2>An Escape Room Adventure</h2>
+
+<div id="intro">
+
+<div class="story">
+<p>
+In 1852, you arrive to the Americas in hopes 
+of creating a better life for yourself. You have 
+heard of the Gold Rush and the fortunes that can be made.
+</p>
+
+<p>
+After months of hard work, you have begun 
+to suspect that your boss has been secretly 
+stealing gold from the workers and keeping the 
+profits for himself.
+</p>
+
+<p>
+Tonight, you have found where he hides the gold. 
+Your boss has left the office, giving you a 
+chance to take the gold.
+</p>
+
+<p>
+You must solve three puzzles, unlock the safe, 
+take back the stolen gold and money, and escape 
+before your boss comes back!
+</p>
+</div>
+
+<button onclick="startGame()">Begin Your Escape</button>
+
+</div>
+
+<div id="game" class="hidden">
+
+<div class="status" id="progress">
+Puzzles completed: 0 / 3
+</div>
+
+<div id="choiceScreen">
+
+<h2>Choose Your First Puzzle</h2>
+
+<p>
+You are inside your boss's office. You notice three
+objects that might contain clues.
+Which will you investigate first?
+</p>
+
+<button onclick="openPuzzle(1)">Puzzle 1: The Broken Photograph</button>
+
+<button onclick="openPuzzle(2)">Puzzle 2: The Old Dynamite</button>
+
+<button onclick="openPuzzle(3)">Puzzle 3: The Gold Pile</button>
+
+</div>
+
+<!-- PUZZLE 1 -->
+
+<div id="puzzle1" class="hidden">
+
+<h2>Puzzle 1: The Broken Photograph</h2>
+
+<div class="story">
+<p>
+You discover a photograph of a gold pan. 
+You think it might have been the first pan of 
+gold your boss found. Unfortunately, the photograph 
+has been cut into nine pieces.
+</p>
+
+<p>
+Rearrange the numbered pieces into the correct order
+to reveal the secret code written on the back.
+</p>
+
+<p>Click two pieces to swap their positions.</p>
+</div>
+
+<div class="puzzle-grid" id="jigsaw"></div>
+
+<p id="jigsawMessage"></p>
+
+<button onclick="backToChoices()">Back to Puzzles</button>
+
+</div>
+
+<!-- PUZZLE 2 -->
+
+<div id="puzzle2" class="hidden">
+
+<h2>Puzzle 2: Gold Rush Trivia</h2>
+
+<div class="story">
+<p>
+You find an old stick of dynamite.
+On it is a question about the Gold Rush.
+Answer correctly to discover the next clue.
+</p>
+</div>
+
+<h3>What year did the Gold Rush begin?</h3>
+
+<div class="answers">
+<button onclick="answerTrivia(false)">1840</button>
+<button onclick="answerTrivia(true)">1848</button>
+<button onclick="answerTrivia(false)">1855</button>
+<button onclick="answerTrivia(false)">1860</button>
+</div>
+
+<p id="triviaMessage"></p>
+
+<button onclick="backToChoices()">Back to Puzzles</button>
+
+</div>
+
+<!-- PUZZLE 3 -->
+
+<div id="puzzle3" class="hidden">
+
+<h2>Puzzle 3: Fool's Gold</h2>
+
+<div class="story">
+<p>
+Your boss has left behind a large pile of raw gold.
+Something doesn't look right.
+</p>
+
+<p>
+Hidden among the real gold nuggets is a piece of
+fool's gold (pyrite).
+Find it to reveal the final clue!
+</p>
+
+</div>
+
+<h3>Find the fool's gold!</h3>
+
+<div class="gold-pile" id="goldPile"></div>
+
+<p id="goldMessage"></p>
+
+<button onclick="backToChoices()">Back to Puzzles</button>
+
+</div>
+
+<!-- SAFE -->
+
+<div id="safeScreen" class="hidden">
+
+<h2>The Locked Safe</h2>
+
+<div class="story">
+<p>
+You have completed all three puzzles!
+</p>
+
+<p>
+Behind the desk you find a large safe.
+Inside must be the stolen gold, money, and the key
+to escape.
+</p>
+
+<p>
+The clues from the three puzzles have revealed
+a four-digit combination.
+</p>
+</div>
+
+<h3>Enter the safe combination:</h3>
+
+<input
+type="number"
+id="safeCode"
+class="safe-input"
+placeholder="4-digit code"
+min="0"
+max="9999"
+>
+
+<br>
+
+<button onclick="unlockSafe()">Unlock Safe</button>
+
+<p id="safeMessage"></p>
+
+</div>
+
+<!-- SAFE OPENED -->
+
+<div id="escapeScreen" class="hidden">
+
+<h2>The Safe Is Open!</h2>
+
+<div class="story">
+<p>
+Inside the safe, you find the bags of stolen gold,
+a large stack of money, and an old key.
+</p>
+
+<p>
+You grab everything and rush towards the office door.
+But suddenly, you hear footsteps approaching!
+</p>
+
+<p>
+Your boss is coming back.
+You must decide how to escape.
+</p>
+</div>
+
+<button onclick="ending(1)">
+Escape Through the Back Door
+</button>
+
+<button onclick="ending(2)">
+Break the Window and Jump Out
+</button>
+
+<button onclick="ending(3)">
+Hide in the Giant Chest and Wait for Your Boss to Leave
+</button>
+
+</div>
+
+<!-- ENDINGS -->
+
+<div id="endingScreen" class="hidden">
+
+<h2 id="endingTitle"></h2>
+
+<div class="story">
+<p id="endingText"></p>
+</div>
+
+<h3 id="endingResult"></h3>
+
+<button onclick="location.reload()">Play Again</button>
+
+</div>
+
+<footer>
+The Gold Rush Escape Room | 1852
+</footer>
+
+</div>
+</div>
+
+<script>
+
+// GAME VARIABLES
+
+let completed = [false, false, false];
+
+let selectedPiece = null;
+
+let jigsawOrder = [3, 1, 2, 6, 4, 5, 9, 7, 8];
+
+let correctOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+let foolGoldPosition = 6;
+
+let goldFound = false;
+
+
+// START GAME
+
+function startGame() {
+
+    document.getElementById("intro").classList.add("hidden");
+
+    document.getElementById("game").classList.remove("hidden");
+
+    document.body.className = "scene-choice";
+
+    updateProgress();
+}
+
+
+// UPDATE PROGRESS
+
+function updateProgress() {
+    let total = completed.filter(Boolean).length;
+
+    document.getElementById("progress").innerText =
+        "Puzzles completed: " + total + " / 3";
+
+    if (total === 3) {
+        showScreen("safeScreen");
+    }
+}
+
+
+// SCREEN CONTROL
+
+function showScreen(screen) {
+
+    let screens = [
+        "choiceScreen",
+        "puzzle1",
+        "puzzle2",
+        "puzzle3",
+        "safeScreen",
+        "escapeScreen",
+        "endingScreen"
+    ];
+
+    screens.forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById(screen).classList.remove("hidden");
+
+    // Change the background to match the scene
+    document.body.className = "scene-" + screen;
+}
+
+
+// OPEN PUZZLE
+
+function openPuzzle(number) {
+
+    if (completed[number - 1]) {
+        alert("You have already completed this puzzle!");
+        return;
+    }
+
+    showScreen("puzzle" + number);
+
+    if (number === 1) createJigsaw();
+    if (number === 3) createGoldPile();
+}
+
+
+// RETURN TO CHOICES
+
+
+function backToChoices() {
+
+    // Hide all puzzle and ending screens
+    let screens = [
+        "choiceScreen",
+        "puzzle1",
+        "puzzle2",
+        "puzzle3",
+        "safeScreen",
+        "escapeScreen",
+        "endingScreen"
+    ];
+
+    screens.forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    // Show puzzle selection screen
+    document.getElementById("choiceScreen").classList.remove("hidden");
+
+    // Restore puzzle selection background
+    document.body.className = "scene-choice";
+}
+
+
+
+// PUZZLE 1: JIGSAW
+
+function createJigsaw() {
+
+    let grid = document.getElementById("jigsaw");
+    grid.innerHTML = "";
+
+    jigsawOrder.forEach((piece, index) => {
+
+        let button = document.createElement("button");
+
+        button.innerText = piece;
+
+        button.onclick = function() {
+            selectPiece(index);
+        };
+
+        grid.appendChild(button);
+    });
+
+    document.getElementById("jigsawMessage").innerText =
+        "Arrange the numbers from 1 to 9.";
+}
+
+
+function selectPiece(index) {
+
+    let buttons = document.querySelectorAll("#jigsaw button");
+
+    if (selectedPiece === null) {
+
+        selectedPiece = index;
+
+        buttons[index].style.background = "#fff0b5";
+
+    } else {
+
+        let temp = jigsawOrder[selectedPiece];
+
+        jigsawOrder[selectedPiece] = jigsawOrder[index];
+
+        jigsawOrder[index] = temp;
+
+        selectedPiece = null;
+
+        createJigsaw();
+
+        checkJigsaw();
+    }
+}
+
+
+function checkJigsaw() {
+
+    let correct = jigsawOrder.every(
+        (piece, index) => piece === correctOrder[index]
+    );
+
+    if (correct) {
+
+        completed[0] = true;
+
+        document.getElementById("jigsawMessage").innerText =
+            "Correct! The photograph reveals the first clue: 1.";
+
+        setTimeout(() => {
+            alert("Puzzle completed! You discover the number 1.");
+            updateProgress();
+        }, 500);
+    }
+}
+
+
+// PUZZLE 2: TRIVIA
+
+function answerTrivia(correct) {
+
+    let message = document.getElementById("triviaMessage");
+
+    if (correct) {
+
+        completed[1] = true;
+
+        message.innerText =
+            "Correct! The Gold Rush began in 1848. " +
+            "You discover the second clue: 8.";
+
+        // Disable only the answer buttons
+        document.querySelectorAll("#puzzle2 .answers button")
+            .forEach(button => {
+                button.disabled = true;
+            });
+
+        // Keep the Back to Puzzles button working
+        updateProgress();
+
+    } else {
+
+        message.innerText =
+            "Incorrect! Think carefully about when gold was first discovered in California.";
+    }
+}
+
+
+// PUZZLE 3: I-SPY
+
+function createGoldPile() {
+
+    let pile = document.getElementById("goldPile");
+
+    pile.innerHTML = "";
+
+    for (let i = 0; i < 12; i++) {
+
+        let button = document.createElement("button");
+
+        button.innerText = "Raw Gold Nugget";
+
+        button.onclick = function() {
+            checkGold(i, button);
+        };
+
+        pile.appendChild(button);
+    }
+}
+
+
+function checkGold(position, button) {
+
+    let message = document.getElementById("goldMessage");
+
+    if (position === foolGoldPosition) {
+
+        message.innerText =
+            "You found the fool's gold! The clue hidden underneath is 5.";
+
+        button.innerText = "FOOL'S GOLD";
+
+        button.style.background = "#d6b65c";
+
+        button.disabled = true;
+
+        completed[2] = true;
+
+        setTimeout(updateProgress, 1500);
+
+    } else {
+
+        button.innerText = "Real Gold";
+
+        button.disabled = true;
+
+        message.innerText =
+            "This is real gold! Keep searching for the fool's gold.";
+    }
+}
+
+
+// SAFE
+
+function unlockSafe() {
+
+    let code = document.getElementById("safeCode").value;
+
+    let message = document.getElementById("safeMessage");
+
+    // Combination: 1855
+
+    if (code === "1855") {
+
+        message.innerText = "The safe clicks open!";
+
+        setTimeout(() => {
+            showScreen("escapeScreen");
+        }, 1000);
+
+    } else {
+
+        message.innerText =
+            "Wrong combination! The safe remains locked. Try again.";
+    }
+}
+
+
+// THREE DIFFERENT ENDINGS
+
+
+function ending(route) {
+
+    showScreen("endingScreen");
+
+    let title = document.getElementById("endingTitle");
+    let text = document.getElementById("endingText");
+    let result = document.getElementById("endingResult");
+
+    if (route === 1) {
+
+        document.body.className = "ending-good";
+
+        title.innerText = "Ending 1: A New Beginning";
+
+        text.innerText =
+            "You unlock the back door with the keyand sneak outside. " +
+            "The streets are quiet. You escape with every " +
+            "bag of stolen gold and every dollar from the safe. " +
+            "Your boss never discovers who took his fortune. " +
+            "You finally have enough money to start a new life. :D";
+
+        result.innerText =
+            "GOOD ENDING: You escaped with ALL the gold and money!" +
+            "Instagram: @aleksandra.kab Substack: @aleksandra.kab";
+
+        result.style.color = "#70d68a";
+
+    }
+
+    else if (route === 2) {
+
+        document.body.className = "ending-neutral";
+
+        title.innerText = "Ending 2: A Costly Escape";
+
+        text.innerText =
+            "You smash the window and climb through, but one of " +
+            "your bags catches on the frame and tears open. " +
+            "Gold and money spill onto the ground. Hearing " +
+            "your boss opening the door, you have no choice but " +
+            "to leave your money behind. You escape, " +
+            "but your boss now knows it was you who stole from him " +
+            "and will be looking for you.";
+
+        result.innerText =
+            "NEUTRAL ENDING: You escaped with only SOME of the money!" +
+            "Instagram: @aleksandra.kab";
+
+        result.style.color = "#e6b84e";
+
+    }
+
+    else if (route === 3) {
+
+        document.body.className = "ending-bad";
+
+        title.innerText = "Ending 3: Caught Red-Handed";
+
+        text.innerText =
+            "You hide inside the giant chest, hoping your boss " +
+            "won't find you. Unfortunately, your boss " +
+            "opens the chest and finds you inside. " +
+            "With the stolen gold in hand, you fail to " +
+            "escape. Your plan has failed.";
+
+        result.innerText =
+            "BAD ENDING: You were caught! You didn't escape!" +
+            "No Social Media for you! :(";
+
+        result.style.color = "#e36b55";
+
+    }
+
+}
+
+// Set the introduction background when the game loads
+document.body.className = "scene-intro";
+
+</script>
+
+</body>
+</html>

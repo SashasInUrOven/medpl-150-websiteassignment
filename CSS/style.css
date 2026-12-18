@@ -1,0 +1,78 @@
+body {
+    background-color: #B1E1DC;
+    color: #000000;
+    font-size: 16px;
+    line-height: 1.5;
+    font-family: "Times New Roman", Times, serif;
+}
+
+div h1 {
+    border: 5px solid #00B2A9;
+    padding: 1px;
+    border-style: dotted;
+}
+
+div a {
+    color: #000000;
+    background-color: #ffffff;
+    font-size: 13px;
+    padding: 2px;
+    border-color: #ffffff;
+    border-style: outset;
+}
+
+a:hover {
+    color: #000000;
+    background-color: #e2e2e2;
+    font-size: 13px;
+    padding: 2px;
+    border-color: #e2e2e2;
+    border-style: inset;
+}
+
+h1 {
+    font-size: 20px;
+    font-family: Monaco, Helvetica, Copperplate;
+    font-style: bold;
+    text-align: center;
+}
+
+h2 {
+    font-size: 24px;
+    font-family: "Times New Roman", Times, serif;
+    font-style: normal;
+    text-align: left;
+}
+h3 {
+    font-size: 20px;
+}
+
+h4 {
+    font-size: 19px;
+}
+
+p {
+    font-size: 16px;
+    font-style: normal;
+}
+
+img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+a {
+    color: #000000;
+    font-size: 13px;
+    text-decoration: none;
+    a.outset {border-style: outset;}
+}
+
+#story-image {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  display: none; /* Hidden by default until a scene provides an image */
+}
